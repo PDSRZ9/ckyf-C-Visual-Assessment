@@ -27,6 +27,12 @@ cmake_minimum_required(VERSION 3.20)
 project(AbyssLegion LANGUAGES CXX)
 
 # >>> 在这里写 CMake 配置 <<<
+set(CMAKE_CXX_STANDARD 17)
+add_executable(legion src/main.cpp)
+add_library(legion_core STATIC src/robot.cpp src/enemy.cpp 
+ src/army_manager.cpp src/battle.cpp src/statge.cpp)
+ target_include_directories(legion_core PUBLIC include)
+ target_link_libraries(legion PUBLIC legion_core)
 
 if(TARGET legion)
   set_target_properties(legion PROPERTIES
