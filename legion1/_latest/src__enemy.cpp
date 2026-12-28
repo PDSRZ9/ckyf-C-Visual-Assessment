@@ -22,7 +22,7 @@ namespace abyss {
         return false;
     }
 //骷髅
-    Xiaobai::Xiaobai(std::string id):Unit(id,"哥布林",55,16)
+    Xiaobai::Xiaobai(std::string id):Unit(id,"骷髅弓箭手",40,12)
     {}
     int Xiaobai::TakeDamage(int damage){
     const int actual = std::min(damage, hp_);

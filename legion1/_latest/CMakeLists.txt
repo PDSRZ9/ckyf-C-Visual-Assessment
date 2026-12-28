@@ -30,7 +30,7 @@ project(AbyssLegion LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 add_executable(legion src/main.cpp)
 add_library(legion_core STATIC src/robot.cpp src/enemy.cpp 
- src/army_manager.cpp src/battle.cpp src/statge.cpp)
+ src/army_manager.cpp src/battle.cpp src/stages.cpp)
  target_include_directories(legion_core PUBLIC include)
  target_link_libraries(legion PUBLIC legion_core)
 
