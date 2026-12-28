@@ -1,3 +1,4 @@
+
 // ============================================================
 //  封印的准则 · struct 到 class 与封装
 //
@@ -24,7 +25,7 @@
 #include <utility>
 
 class Unit {
-
+ public:
   // ============================================================
   //  知识点 1：class 与 private
   //
@@ -41,11 +42,7 @@ class Unit {
   //       int atk_;
   //
   //  >>> 知识点 1：在下面写 private 区和三个成员 <<<
-   private:
-       std::string name_;
-       int hp_;
-       int atk_;
-      public:
+
   // ============================================================
   //  知识点 2：构造函数 + 初始化列表
   //
@@ -60,8 +57,7 @@ class Unit {
   //          : name_(std::move(name)), hp_(hp), atk_(atk) {}
   //
   //  >>> 知识点 2：在下面写构造函数 <<<
-    Unit(std::string name, int hp,int atk)
-        :name_(std::move(name)),hp_(hp),atk_(atk){}
+
 
   // ============================================================
   //  知识点 3：const 成员函数
@@ -78,10 +74,8 @@ class Unit {
   //      bool Alive() const { return hp_ > 0; }
   //
   //  >>> 知识点 3：在下面写四个 const 成员函数 <<<
-    const std::string& Name() const {return name_;}
-    int Hp()const{return hp_;}
-    int Atk() const {return atk_;}
-    bool Alive ()const {return hp_>0;}
+
+
   // ============================================================
   //  知识点 4：封装带来的「不变量保证」
   //
@@ -104,12 +98,7 @@ class Unit {
   //      }
   //
   //  >>> 知识点 4：在下面写 TakeDamage <<<
-        int TakeDamage(int damage)
-        {
-            const int actual=damage<hp_?damage:hp_;
-            hp_-=actual;
-            return actual;
-        }
+
 
   // ============================================================
   //  知识点 5：成员函数替换自由函数
@@ -126,13 +115,9 @@ class Unit {
   //                  << atk_ << '\n';
   //      }
   //
-    >>> 知识点 5：在下面写 Announce <<<
-        void Announce(const char* id) const {
-          std::cout << "SPAWN " << id << ' ' << name_ << ' ' << hp_ << ' '
-                    << atk_ << '\n';
-        }
-        
+  //  >>> 知识点 5：在下面写 Announce <<<
 };
+
 // ============================================================
 //  以下是完整的战斗循环，已经写好了，不需要你改。
 //  它调用你上面写的 Name() / Hp() / Atk() / Alive() / TakeDamage()。

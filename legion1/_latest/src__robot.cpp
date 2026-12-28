@@ -3,5 +3,59 @@
 namespace abyss {
 
 // 在这里实现三个我方单位
-
+//战士
+    bool Warrior::IsHero() const
+    {
+        return true;
+    }
+    Warrior::Warrior():Unit("warrior","卡尔文",150,24)
+    {        
+    }
+    int Warrior::TakeDamage(int damage) {
+    damage=std::max(damage-2,0);
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    void Warrior::OnTurn(BattleContext& ctx){
+        
+            
+    }
+  
+    
+//盾构  
+    Shield::Shield():Unit("shield","布莱恩",180,11)
+    {
+    }
+    bool Shield::IsHero() const
+    {
+        return true;
+    }
+    int Shield::TakeDamage(int damage) {
+    damage=std::max(damage-4,0);
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    void Shield::OnTurn(BattleContext& ctx){
+        
+            
+    }    
+//奶妈
+    Cleric::Cleric():Unit("cleric","艾琳",130,4)
+    {
+    }
+    bool Cleric::IsHero() const
+    {
+        return true;
+    }   
+    int Cleric::TakeDamage(int damage) {
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual; 
+    }
+    void Cleric::OnTurn(BattleContext& ctx){
+        
+            
+    }        
 }  // namespace abyss

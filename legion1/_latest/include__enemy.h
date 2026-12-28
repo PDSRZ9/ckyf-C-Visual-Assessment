@@ -7,6 +7,27 @@
 namespace abyss {
 
 // 在这里声明你的敌人类型
+class Goblin :public Unit
+{
+    public:
+    Goblin(std::string id);
+     bool IsHero() const override;
+     int TakeDamage(int damage) override;
+     int Power() const override{ return atk_; }
+     void OnTurn (BattleContext& ctx)override;
+};
+class Xiaobai :public Unit
+{
+    public:
+    Xiaobai(std::string id);
+     bool IsHero() const override;
+     int TakeDamage(int damage) override;
+     int Power() const override{ return atk_; }
+     void OnTurn (BattleContext& ctx)override;
+};
+
+
+
 
 }  // namespace abyss
 
