@@ -43,5 +43,13 @@ void RunAllStages()
     Enemies[2]->OnTurn(battle);
     Enemies[3]->OnTurn(battle);
     Enemies[4]->OnTurn(battle);
+    Heros[0]->OnTurn(battle);
+    Heros[1]->OnTurn(battle);
+    Heros[2]->OnTurn(battle);
+    Enemies[0]->OnTurn(battle);
+    Enemies[1]->OnTurn(battle);
+    Enemies[2]->OnTurn(battle);
+    Enemies[3]->OnTurn(battle);
+    Enemies[4]->OnTurn(battle);
 }
 }  // namespace abyss
