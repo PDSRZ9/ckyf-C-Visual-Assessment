@@ -35,21 +35,26 @@ void RunAllStages()
     Battle battle(army);
     auto Heros=battle.AliveOf(true);
     auto Enemies=battle.AliveOf(false);
-    Heros[0]->OnTurn(battle);
-    Heros[1]->OnTurn(battle);
-    Heros[2]->OnTurn(battle);
-    Enemies[0]->OnTurn(battle);
-    Enemies[1]->OnTurn(battle);
-    Enemies[2]->OnTurn(battle);
-    Enemies[3]->OnTurn(battle);
-    Enemies[4]->OnTurn(battle);
-    Heros[0]->OnTurn(battle);
-    Heros[1]->OnTurn(battle);
-    Heros[2]->OnTurn(battle);
-    Enemies[0]->OnTurn(battle);
-    Enemies[1]->OnTurn(battle);
-    Enemies[2]->OnTurn(battle);
-    Enemies[3]->OnTurn(battle);
-    Enemies[4]->OnTurn(battle);
+    int guard=0;
+    while(guard<300)
+    {
+        ++guard;
+        Heros=battle.AliveOf(true);
+        Enemies=battle.AliveOf(false);
+        for(auto x:Heros)
+        {
+            x->OnTurn(battle);
+        }
+        Enemies=battle.AliveOf(false);
+        if(Enemies.empty())
+        {break;}
+        for(auto x:Enemies)
+        {
+            x->OnTurn(battle);
+        } 
+        Heros=battle.AliveOf(true);       
+        if(Heros.empty())
+        {break;}           
+    }
 }
 }  // namespace abyss

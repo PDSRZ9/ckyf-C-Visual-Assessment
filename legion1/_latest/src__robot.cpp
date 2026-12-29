@@ -95,17 +95,7 @@ void Cleric::OnTurn(BattleContext& ctx){
     }
     if(healTarget == nullptr)
     {
-        auto enemies=ctx.AliveOf(false);
-        if(enemies.empty())
-        {
-            return;
-        }
-        int dmg = enemies[0]->TakeDamage(Power());
-        Attack(Id(), enemies[0]->Id(), dmg);
-        if(enemies[0]->Hp()==0)
-        {
-            Die(enemies[0]->Id());
-        }
+         return;
     }
     else
     {
