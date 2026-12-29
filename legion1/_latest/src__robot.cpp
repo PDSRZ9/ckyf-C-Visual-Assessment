@@ -1,5 +1,5 @@
 #include "robot.h"
-
+#include "report.h"
 namespace abyss {
 
 // 在这里实现三个我方单位
@@ -18,8 +18,17 @@ namespace abyss {
     return actual;
     }
     void Warrior::OnTurn(BattleContext& ctx){
-        
-            
+        auto target=ctx.AliveOf(false);
+        if (target.empty())
+        {
+            return;
+        }
+        int dmg = target[0]->TakeDamage(Power());
+        Attack(Id(), target[0]->Id(),dmg);
+        if(target[0]->Hp()==0)
+        {
+            Die(target[0]->Id());
+        }    
     }
   
     
@@ -38,7 +47,17 @@ namespace abyss {
     return actual;
     }
     void Shield::OnTurn(BattleContext& ctx){
-        
+        auto target=ctx.AliveOf(false);
+        if (target.empty())
+        {
+            return;
+        }
+        int dmg = target[0]->TakeDamage(Power());
+        Attack(Id(), target[0]->Id(),dmg);
+        if(target[0]->Hp()==0)
+        {
+            Die(target[0]->Id());
+        }          
             
     }    
 //奶妈
@@ -54,8 +73,43 @@ namespace abyss {
     hp_ -= actual;
     return actual; 
     }
-    void Cleric::OnTurn(BattleContext& ctx){
-        
-            
-    }        
+void Cleric::OnTurn(BattleContext& ctx){
+    auto target=ctx.AliveOf(true);
+    if (target.empty())
+    {
+        return;
+    }
+    int hp_lose=0;
+    Unit* healTarget = nullptr;
+    for(auto x:target)
+    {
+        if(x->Id()=="cleric")
+        {
+            continue;
+        }
+        if(hp_lose < x->MaxHp() - x->Hp())
+        {
+            hp_lose = x->MaxHp() - x->Hp();
+            healTarget = x;
+        }
+    }
+    if(healTarget == nullptr)
+    {
+        auto enemies=ctx.AliveOf(false);
+        if(enemies.empty())
+        {
+            return;
+        }
+        int dmg = enemies[0]->TakeDamage(Power());
+        Attack(Id(), enemies[0]->Id(), dmg);
+        if(enemies[0]->Hp()==0)
+        {
+            Die(enemies[0]->Id());
+        }
+    }
+    else
+    {
+        healTarget->Heal(15);
+    }
+}      
 }  // namespace abyss
