@@ -1,5 +1,5 @@
 #include "enemy.h"
-
+#include "report.h"
 namespace abyss {
 
 // 在这里实现所有敌人类型
@@ -15,6 +15,37 @@ namespace abyss {
     }
     
     void Goblin::OnTurn (BattleContext& ctx){
+        auto target=ctx.AliveOf(true);
+        if (target.empty())
+        {
+            return;
+        }
+        Unit* Target=nullptr;
+        for(auto x:target)
+        {
+            if(x->Id()=="shield")
+            {Target=x;}
+            
+        }
+        if(Target==nullptr)
+        {
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);
+            if(target[0]->Hp()==0)
+            {
+                Die(target[0]->Id());
+            }          
+        }
+        else
+        {
+            int dmg = Target->TakeDamage(Power());
+            Attack(Id(), Target->Id(),dmg);
+            if(Target->Hp()==0)
+            {
+                Die(Target->Id());
+            }            
+        }
+
     }
     
     bool Goblin::IsHero() const
@@ -31,6 +62,36 @@ namespace abyss {
     }
     
     void Xiaobai::OnTurn (BattleContext& ctx){
+        auto target=ctx.AliveOf(true);
+        if (target.empty())
+        {
+            return;
+        }
+        Unit* Target=nullptr;
+        for(auto x:target)
+        {
+            if(x->Id()=="shield")
+            {Target=x;}
+            
+        }
+        if(Target==nullptr)
+        {
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);
+            if(target[0]->Hp()==0)
+            {
+                Die(target[0]->Id());
+            }          
+        }
+        else
+        {
+            int dmg = Target->TakeDamage(Power());
+            Attack(Id(), Target->Id(),dmg);
+            if(Target->Hp()==0)
+            {
+                Die(Target->Id());
+            }            
+        }
     }
     bool Xiaobai::IsHero() const{
            return false;
