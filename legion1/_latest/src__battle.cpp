@@ -16,7 +16,10 @@ class Battle :public BattleContext {
 
   // 加入一个你已经构造好的敌方单位（用于需要特殊行为的召唤物）
   void SpawnEnemyUnit(std::shared_ptr<class Unit> unit) override
-  {}
+  {
+      army_.add(unit);
+      unit->Announce();
+  }
 
   // 取某阵营里所有还活着的单位（不含自己也算，由调用方过滤）
   std::vector<class Unit*> AliveOf(bool hero_side) override
@@ -29,32 +32,68 @@ class Battle :public BattleContext {
 // 在这里实现三关的主循环
 void RunAllStages()
 {
-    StageMark(1,"腐化前哨");
-    Army army;
-    Stage1(army);
-    Battle battle(army);
-    auto Heros=battle.AliveOf(true);
-    auto Enemies=battle.AliveOf(false);
-    int guard=0;
-    while(guard<300)
     {
-        ++guard;
-        Heros=battle.AliveOf(true);
-        Enemies=battle.AliveOf(false);
-        for(auto x:Heros)
+        StageMark(1,"腐化前哨");
+        Army army;
+        Stage1(army);
+        Battle battle(army);
+        auto Heros=battle.AliveOf(true);
+        auto Enemies=battle.AliveOf(false);
+        int round=0;
+        while(round<300)
         {
-            x->OnTurn(battle);
+            ++round;
+            Heros=battle.AliveOf(true);
+            Enemies=battle.AliveOf(false);
+            for(auto x:Heros)
+            {
+                x->OnTurn(battle);
+            }
+            Enemies=battle.AliveOf(false);
+            if(Enemies.empty())
+            {break;}
+            for(auto x:Enemies)
+            {
+                x->OnTurn(battle);
+            } 
+            Heros=battle.AliveOf(true);       
+            if(Heros.empty())
+            {break;}           
         }
-        Enemies=battle.AliveOf(false);
-        if(Enemies.empty())
-        {break;}
-        for(auto x:Enemies)
-        {
-            x->OnTurn(battle);
-        } 
-        Heros=battle.AliveOf(true);       
-        if(Heros.empty())
-        {break;}           
+    if(Heros.empty())
+    {return;}        
     }
+    {
+        StageMark(2,"深渊召唤");
+        Army army;
+        Stage2(army);
+        Battle battle(army);
+        auto Heros=battle.AliveOf(true);
+        auto Enemies=battle.AliveOf(false);
+        int round=0;
+        while(round<300)
+        {
+            ++round;
+            Heros=battle.AliveOf(true);
+            Enemies=battle.AliveOf(false);
+            for(auto x:Heros)
+            {
+                x->OnTurn(battle);
+            }
+            Enemies=battle.AliveOf(false);
+            if(Enemies.empty())
+            {break;}
+            for(auto x:Enemies)
+            {
+                x->OnTurn(battle);
+            } 
+            Heros=battle.AliveOf(true);       
+            if(Heros.empty())
+            {break;}           
+        }
+    }
+    
+    
+    
 }
 }  // namespace abyss

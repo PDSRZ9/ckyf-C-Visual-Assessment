@@ -25,9 +25,29 @@ class Xiaobai :public Unit
      int Power() const override{ return atk_; }
      void OnTurn (BattleContext& ctx)override;
 };
-
-
-
+//深渊法师
+class Mage :public Unit
+{
+    public:
+    Mage(std::string id);
+     bool IsHero() const override;
+     int TakeDamage(int damage) override;
+     int Power() const override{ return atk_; }
+     void OnTurn (BattleContext& ctx)override;
+     int round=0;
+     int i=1;
+};
+//召唤物
+class Summon :public Unit
+{
+    public:
+    Summon(std::string id);
+     bool IsHero() const override;
+     int TakeDamage(int damage) override;
+     int Power() const override{ return atk_; }
+     void OnTurn (BattleContext& ctx)override;
+     int i=1;
+};
 
 }  // namespace abyss
 

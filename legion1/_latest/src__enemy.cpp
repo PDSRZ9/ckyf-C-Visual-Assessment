@@ -93,7 +93,141 @@ namespace abyss {
             }            
         }
     }
+    
     bool Xiaobai::IsHero() const{
            return false;
     }
+//深渊法师
+    Mage::Mage(std::string id):Unit(id,"深渊法师",130,15){}
+    int Mage::TakeDamage(int damage){
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    
+
+    void Mage::OnTurn (BattleContext& ctx){
+        auto atk_target=ctx.AliveOf(true);
+        auto heal_target=ctx.AliveOf(false);
+        //攻击
+        if (atk_target.empty())
+        {
+            return;
+        }
+        round++;
+        Unit* atk_Target=nullptr;
+        for(auto x:atk_target)
+        {
+            if(x->Id()=="shield")
+            {atk_Target=x;}
+            
+        }
+        if(atk_Target==nullptr)
+        {
+            int dmg = atk_target[0]->TakeDamage(Power());
+            Attack(Id(), atk_target[0]->Id(),dmg);
+            if(atk_target[0]->Hp()==0)
+            {
+                Die(atk_target[0]->Id());
+            }          
+        }
+        else
+        {
+            int dmg = atk_Target->TakeDamage(Power());
+            Attack(Id(), atk_Target->Id(),dmg);
+            if(atk_Target->Hp()==0)
+            {
+                Die(atk_Target->Id());
+            }            
+        }
+        //治疗
+        if (heal_target.empty())
+        {
+            return;
+        }
+        int hp_min=999;
+        Unit* heal_Target = nullptr;
+        for(auto x:heal_target)
+        {
+
+            if(hp_min>x->Hp())
+            {
+                hp_min = x->Hp();
+                heal_Target = x;
+            }
+        }
+        if(heal_Target == nullptr)
+        {
+             return;
+        }
+        else
+        {
+            heal_Target->Heal(14);
+        }        
+        //召唤
+        if(round%3==0&&heal_target.size()<5)
+        {
+            auto summon=std::make_shared<Summon>("skel"+std::to_string(i));
+            i++;
+            ctx.SpawnEnemyUnit(summon);
+        }
+        
+ 
+           
+
+    }
+    
+    bool Mage::IsHero() const
+    {
+        return false;
+    } 
+    
+//召唤物
+    Summon::Summon(std::string id):Unit(id,"召唤骷髅",35,11)
+    {}
+    
+    int Summon::TakeDamage(int damage){
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    
+    void Summon::OnTurn (BattleContext& ctx){
+        auto target=ctx.AliveOf(true);
+        if (target.empty())
+        {
+            return;
+        }
+        Unit* Target=nullptr;
+        for(auto x:target)
+        {
+            if(x->Id()=="shield")
+            {Target=x;}
+            
+        }
+        if(Target==nullptr)
+        {
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);
+            if(target[0]->Hp()==0)
+            {
+                Die(target[0]->Id());
+            }          
+        }
+        else
+        {
+            int dmg = Target->TakeDamage(Power());
+            Attack(Id(), Target->Id(),dmg);
+            if(Target->Hp()==0)
+            {
+                Die(Target->Id());
+            }            
+        }
+
+    }
+    
+    bool Summon::IsHero() const
+    {
+        return false;
+    }   
 }  // namespace abyss

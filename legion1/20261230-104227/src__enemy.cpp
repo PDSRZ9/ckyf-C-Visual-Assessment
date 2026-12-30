@@ -1,0 +1,182 @@
+#include "enemy.h"
+#include "report.h"
+namespace abyss {
+
+// 在这里实现所有敌人类型
+//哥布林
+
+    Goblin::Goblin(std::string id):Unit(id,"哥布林",55,16)
+    {}
+    
+    int Goblin::TakeDamage(int damage){
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    
+    void Goblin::OnTurn (BattleContext& ctx){
+        auto target=ctx.AliveOf(true);
+        if (target.empty())
+        {
+            return;
+        }
+        Unit* Target=nullptr;
+        for(auto x:target)
+        {
+            if(x->Id()=="shield")
+            {Target=x;}
+            
+        }
+        if(Target==nullptr)
+        {
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);
+            if(target[0]->Hp()==0)
+            {
+                Die(target[0]->Id());
+            }          
+        }
+        else
+        {
+            int dmg = Target->TakeDamage(Power());
+            Attack(Id(), Target->Id(),dmg);
+            if(Target->Hp()==0)
+            {
+                Die(Target->Id());
+            }            
+        }
+
+    }
+    
+    bool Goblin::IsHero() const
+    {
+        return false;
+    }
+//骷髅
+    Xiaobai::Xiaobai(std::string id):Unit(id,"骷髅弓箭手",40,12)
+    {}
+    int Xiaobai::TakeDamage(int damage){
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    
+    void Xiaobai::OnTurn (BattleContext& ctx){
+        auto target=ctx.AliveOf(true);
+        if (target.empty())
+        {
+            return;
+        }
+        Unit* Target=nullptr;
+        for(auto x:target)
+        {
+            if(x->Id()=="shield")
+            {Target=x;}
+            
+        }
+        if(Target==nullptr)
+        {
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);
+            if(target[0]->Hp()==0)
+            {
+                Die(target[0]->Id());
+            }          
+        }
+        else
+        {
+            int dmg = Target->TakeDamage(Power());
+            Attack(Id(), Target->Id(),dmg);
+            if(Target->Hp()==0)
+            {
+                Die(Target->Id());
+            }            
+        }
+    }
+    
+    bool Xiaobai::IsHero() const{
+           return false;
+    }
+//深渊法师
+    Mage::Mage(std::string id):Unit(id,"深渊法师",130,15,0){}
+    int Mage::TakeDamage(int damage){
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    
+    Mage::Round(int round)
+    {return round%3==0;}
+    
+    void Mage::OnTurn (BattleContext& ctx){
+        auto atk_target=ctx.AliveOf(false);
+        auto heal_target=ctx.AliveOf(true);
+        //攻击
+        if (atk_target.empty())
+        {
+            return;
+        }
+        Unit* atk_Target=nullptr;
+        for(auto x:atk_target)
+        {
+            if(x->Id()=="shield")
+            {atk_Target=x;}
+            
+        }
+        if(atk_Target==nullptr)
+        {
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);
+            if(target[0]->Hp()==0)
+            {
+                Die(target[0]->Id());
+            }          
+        }
+        else
+        {
+            int dmg = atk_Target->TakeDamage(Power());
+            Attack(Id(), atk_Target->Id(),dmg);
+            if(atk_Target->Hp()==0)
+            {
+                Die(atk_Target->Id());
+            }            
+        }
+        //治疗
+        if (heal_target.empty())
+        {
+            return;
+        }
+        int hp_min=999;
+        Unit* heal_Target = nullptr;
+        for(auto x:heal_target)
+        {
+
+            if(hp_min>x->Hp())
+            {
+                hp_min = x->Hp();
+                heal_Target = x;
+            }
+        }
+        if(healTarget == nullptr)
+        {
+             return;
+        }
+        else
+        {
+            healTarget->Heal(14);
+        }        
+        //召唤
+        if(Round())
+        {
+            SpawnEnemy("xiaobai", "骷髅",35, 11);
+        }
+        
+           
+
+    }
+    
+    bool Mage::IsHero() const
+    {
+        return false;
+    }    
+}  // namespace abyss
