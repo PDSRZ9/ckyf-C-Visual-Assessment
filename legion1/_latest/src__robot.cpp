@@ -23,8 +23,10 @@ namespace abyss {
         {
             return;
         }
-        int dmg = target[0]->TakeDamage(Power());
-        Attack(Id(), target[0]->Id(),dmg);
+
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);            
+        
         if(target[0]->Hp()==0)
         {
             Die(target[0]->Id());
@@ -52,8 +54,11 @@ namespace abyss {
         {
             return;
         }
-        int dmg = target[0]->TakeDamage(Power());
-        Attack(Id(), target[0]->Id(),dmg);
+
+ 
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);            
+        
         if(target[0]->Hp()==0)
         {
             Die(target[0]->Id());

@@ -48,7 +48,16 @@ class Summon :public Unit
      void OnTurn (BattleContext& ctx)override;
      int i=1;
 };
-
+//骨甲卫士
+class Sg :public Unit
+{
+    public:
+    Sg(std::string id);
+     bool IsHero() const override;
+     int TakeDamage(int damage) override;
+     int Power() const override{ return atk_; }
+     void OnTurn (BattleContext& ctx)override;
+};
 }  // namespace abyss
 
 #endif  // ENEMY_H_

@@ -49,6 +49,7 @@ void RunAllStages()
             {
                 x->OnTurn(battle);
             }
+            
             Enemies=battle.AliveOf(false);
             if(Enemies.empty())
             {break;}
@@ -83,6 +84,7 @@ void RunAllStages()
             Enemies=battle.AliveOf(false);
             if(Enemies.empty())
             {break;}
+            Enemies = battle.AliveOf(false);
             for(auto x:Enemies)
             {
                 x->OnTurn(battle);

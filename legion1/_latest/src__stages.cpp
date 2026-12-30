@@ -54,6 +54,12 @@ void Stage2(Army& army )
     cleric->Announce();
     auto mage=std::make_shared<Mage>("mage");
     army.add(mage);
-    mage->Announce();        
+    mage->Announce();
+    auto sg1=std::make_shared<Sg>("sg1");
+    army.add(sg1);
+    sg1->Announce(); 
+    auto sg2=std::make_shared<Sg>("sg2");
+    army.add(sg2);
+    sg2->Announce();      
 }
 }  // namespace abyss
