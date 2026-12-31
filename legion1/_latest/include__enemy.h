@@ -69,6 +69,17 @@ class Dragon :public Unit
      void OnTurn (BattleContext& ctx)override;
      int round=0;
      int pattern=1;
+     int attk=1;
+};
+//龙灵
+class Soul :public Unit
+{
+    public:
+    Soul();
+     bool IsHero() const override;
+     int TakeDamage(int damage) override;
+     int Power() const override{ return atk_; }
+     void OnTurn (BattleContext& ctx)override;
 };
 }  // namespace abyss
 

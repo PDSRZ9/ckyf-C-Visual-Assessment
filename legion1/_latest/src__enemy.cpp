@@ -308,6 +308,49 @@ namespace abyss {
             return;
         }
         round++;
+
+        //攻击
+        if(Hp()>90&&attk==1)
+        {
+            Unit* Target=nullptr;
+            for(auto x:target)
+            {
+                if(x->Id()=="shield")
+                {Target=x;}
+                
+            }
+            if(Target==nullptr)
+            {
+                int dmg = target[0]->TakeDamage(Power());
+                Attack(Id(), target[0]->Id(),dmg);
+                if(target[0]->Hp()==0)
+                {
+                    Die(target[0]->Id());
+                }          
+            }
+            else
+            {
+                int dmg = Target->TakeDamage(Power());
+                Attack(Id(), Target->Id(),dmg);
+                if(Target->Hp()==0)
+                {
+                    Die(Target->Id());
+                }            
+            }            
+        }
+        else
+        {
+            if(attk==1)
+            {
+                attk=0;
+                Heal(MaxHp());
+                auto soul=std::make_shared<Soul>();
+                ctx.SpawnEnemyUnit(soul);
+            }    
+        }
+
+
+        //切换形态
         if(round%4==0)
         {
             int hp_max=0;
@@ -330,6 +373,54 @@ namespace abyss {
                 pattern=1;
             }    
         }
+    }
+    
+    int Dragon::Power() const 
+    {
+        if(pattern==1)
+        {return atk_*0.7;}
+         if(pattern==2)
+        {return atk_*1.5;} 
+         if(pattern==3)
+        {return atk_;}        
+    }
+     
+    bool Dragon::IsHero() const
+    {
+        return false;
+    }
+//龙灵
+ Soul::Soul():Unit("soul","龙灵",90,28)
+ {}
+    int Soul::TakeDamage(int damage){
+        damage=damage*0.7;
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    
+    void Soul::OnTurn (BattleContext& ctx){
+        auto target=ctx.AliveOf(true);
+        if (target.empty())
+        {
+            return;
+        }
+        //祝福
+        for(auto x:target)
+        {
+            x->Heal(20);
+        }        
+        //诅咒
+        for(auto x:target)
+        {
+            int dmg = x->TakeDamage(20);
+            Attack(Id(), x->Id(),dmg);
+            if(x->Hp()==0)
+            {
+                Die(x->Id());
+            }     
+        }
+        //攻击
         Unit* Target=nullptr;
         for(auto x:target)
         {
@@ -354,21 +445,12 @@ namespace abyss {
             {
                 Die(Target->Id());
             }            
-        }
+        }        
+
 
     }
     
-    int Dragon::Power() const 
-    {
-        if(pattern==1)
-        {return atk_*0.7;}
-         if(pattern==2)
-        {return atk_*1.5;} 
-         if(pattern==3)
-        {return atk_;}        
-    }
-     
-    bool Dragon::IsHero() const
+    bool Soul::IsHero() const
     {
         return false;
     }
