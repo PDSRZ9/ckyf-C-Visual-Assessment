@@ -9,6 +9,7 @@ namespace abyss {
 // 在这里声明构造三关的函数
 void Stage1(Army& army);
 void Stage2(Army& army);
+void Stage3(Army& army);
 }  // namespace abyss
 
 #endif  // STAGES_H_

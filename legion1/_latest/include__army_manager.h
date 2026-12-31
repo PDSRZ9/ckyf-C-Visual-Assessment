@@ -5,7 +5,7 @@
 #include <memory>
 #include <string>
 #include <vector>
-
+#include <map>
 #include "unit.h"
 
 namespace abyss {
@@ -19,7 +19,8 @@ class Army
     void add(std::shared_ptr<Unit> unit);
     //查
     std::vector<Unit* >aliveof(bool hero_side);
-     
+    //石化
+    std::map<std::string,int> stone_unit; 
      
 };
 }  // namespace abyss

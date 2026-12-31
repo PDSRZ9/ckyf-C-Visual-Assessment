@@ -62,4 +62,19 @@ void Stage2(Army& army )
     army.add(sg2);
     sg2->Announce();      
 }
+void Stage3(Army& army )
+{
+    auto warrior=std::make_shared<Warrior>();
+    army.add(warrior);
+    warrior->Announce();
+    auto shield=std::make_shared<Shield>();
+    army.add(shield);
+    shield->Announce();
+    auto cleric=std::make_shared<Cleric>();
+    army.add(cleric);
+    cleric->Announce();
+    auto dragon=std::make_shared<Dragon>();
+    army.add(dragon);
+    dragon->Announce();          
+}
 }  // namespace abyss

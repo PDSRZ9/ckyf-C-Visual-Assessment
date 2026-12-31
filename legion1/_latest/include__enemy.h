@@ -53,10 +53,22 @@ class Sg :public Unit
 {
     public:
     Sg(std::string id);
-     bool IsHero() const override;
+     bool IsHero() const override; 
      int TakeDamage(int damage) override;
      int Power() const override{ return atk_; }
      void OnTurn (BattleContext& ctx)override;
+};
+//深渊巨龙
+class Dragon :public Unit
+{
+    public:
+    Dragon();
+     bool IsHero() const override;
+     int TakeDamage(int damage) override;
+     int Power() const override;
+     void OnTurn (BattleContext& ctx)override;
+     int round=0;
+     int pattern=1;
 };
 }  // namespace abyss
 

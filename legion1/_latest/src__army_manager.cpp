@@ -20,5 +20,6 @@ namespace abyss {
             }    
         }
         return result;
-    }    
+    }
+
 }  // namespace abyss

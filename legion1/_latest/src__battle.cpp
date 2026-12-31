@@ -27,7 +27,9 @@ class Battle :public BattleContext {
 
   // 让某个单位石化若干回合（石化期间不能行动，但仍会被攻击）
   void Petrify(const std::string& unit_id, int turns) override
-  {}
+  {
+    army_.stone_unit[unit_id]=turns;
+  }
 };
 // 在这里实现三关的主循环
 void RunAllStages()
@@ -93,6 +95,67 @@ void RunAllStages()
             if(Heros.empty())
             {break;}           
         }
+    }
+    
+    {
+        StageMark(3,"深渊巨龙");
+        Army army;
+        Stage3(army);
+        Battle battle(army);
+        auto Heros=battle.AliveOf(true);
+        auto Enemies=battle.AliveOf(false);
+        int round=0;
+        while(round<300)
+        {
+            ++round;
+            Heros=battle.AliveOf(true);
+            Enemies=battle.AliveOf(false);
+            for(auto x:Heros)
+            {
+                if (army.stone_unit[x->Id()] > 0)
+                {
+                     army.stone_unit[x->Id()]--;
+                     continue;   
+                }
+                if(x->Id()=="cleric")
+                {
+                    int skip=0;
+                    for(auto y:Heros)
+                    {
+                        if (army.stone_unit[y->Id()] > 0)
+                        {
+                             army.stone_unit[y->Id()]=0;
+                             skip=1;
+                             break;
+                        }                        
+                    }
+                    if(skip==1)
+                    {
+                        skip=0;
+                    }
+                    else
+                    {
+                         x->OnTurn(battle);   
+                    }    
+                }
+                else
+                {
+                    x->OnTurn(battle);
+                }
+                
+            }
+            Enemies=battle.AliveOf(false);
+            if(Enemies.empty())
+            {break;}
+            Enemies = battle.AliveOf(false);
+            for(auto x:Enemies)
+            {
+                x->OnTurn(battle);
+            } 
+            Heros=battle.AliveOf(true);       
+            if(Heros.empty())
+            {break;}           
+        }        
     }
     
     

@@ -84,6 +84,7 @@ void Cleric::OnTurn(BattleContext& ctx){
     {
         return;
     }
+
     int hp_lose=0;
     Unit* healTarget = nullptr;
     for(auto x:target)

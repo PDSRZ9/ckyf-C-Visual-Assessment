@@ -1,6 +1,5 @@
 #include "enemy.h"
 #include "report.h"
-#include <cmath>
 namespace abyss {
 
 // 在这里实现所有敌人类型
@@ -285,6 +284,91 @@ namespace abyss {
     }
     
     bool Sg::IsHero() const
+    {
+        return false;
+    }
+//深渊巨龙
+    Dragon::Dragon():Unit("dragon","深渊巨龙",360,32)
+    {}
+    
+    int Dragon::TakeDamage(int damage){
+    if(pattern==1)
+    {damage=damage*0.5;}
+    if(pattern==3)
+    {damage=damage*0.9;}
+    const int actual = std::min(damage, hp_);
+    hp_ -= actual;
+    return actual;
+    }
+    
+    void Dragon::OnTurn (BattleContext& ctx){
+        auto target=ctx.AliveOf(true);
+        if (target.empty())
+        {
+            return;
+        }
+        round++;
+        if(round%4==0)
+        {
+            int hp_max=0;
+             Unit* stone_target=nullptr;
+            for(auto x:target)
+            {
+                if(hp_max<x->Hp())
+                {
+                    hp_max=x->Hp();    
+                    stone_target=x;
+                }    
+            }
+            if(stone_target!=nullptr)
+            {
+                ctx.Petrify(stone_target->Id(),2);
+            }            
+            pattern++;
+            if(pattern==4)
+            {
+                pattern=1;
+            }    
+        }
+        Unit* Target=nullptr;
+        for(auto x:target)
+        {
+            if(x->Id()=="shield")
+            {Target=x;}
+            
+        }
+        if(Target==nullptr)
+        {
+            int dmg = target[0]->TakeDamage(Power());
+            Attack(Id(), target[0]->Id(),dmg);
+            if(target[0]->Hp()==0)
+            {
+                Die(target[0]->Id());
+            }          
+        }
+        else
+        {
+            int dmg = Target->TakeDamage(Power());
+            Attack(Id(), Target->Id(),dmg);
+            if(Target->Hp()==0)
+            {
+                Die(Target->Id());
+            }            
+        }
+
+    }
+    
+    int Dragon::Power() const 
+    {
+        if(pattern==1)
+        {return atk_*0.7;}
+         if(pattern==2)
+        {return atk_*1.5;} 
+         if(pattern==3)
+        {return atk_;}        
+    }
+     
+    bool Dragon::IsHero() const
     {
         return false;
     }
