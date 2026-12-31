@@ -21,7 +21,8 @@ class Army
     std::vector<Unit* >aliveof(bool hero_side);
     //石化
     std::map<std::string,int> stone_unit; 
-     
+    //祝福
+     bool bless=false;
 };
 }  // namespace abyss
 

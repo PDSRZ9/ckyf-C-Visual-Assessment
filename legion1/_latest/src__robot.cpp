@@ -23,26 +23,7 @@ namespace abyss {
         {
             return;
         }
-        Unit* atk_target=nullptr;
-        for(auto x:target)
-        {
-             if(x->Id()=="soul")
-             {
-                 atk_target=x;
-             }
-        }
-        if(atk_target!=nullptr)
-        {
-            int dmg = atk_target->TakeDamage(Power());
-            Attack(Id(), atk_target->Id(),dmg);            
-        
-            if(atk_target->Hp()==0)
-            {
-                Die(atk_target->Id());
-            }                    
-        }
-        else
-        {
+
             int dmg = target[0]->TakeDamage(Power());
             Attack(Id(), target[0]->Id(),dmg);            
         
@@ -50,7 +31,7 @@ namespace abyss {
             {
                 Die(target[0]->Id());
             }            
-        }
+        
     
     }
   
@@ -75,34 +56,13 @@ namespace abyss {
         {
             return;
         }
-        Unit* atk_target=nullptr;
-        for(auto x:target)
-        {
-             if(x->Id()=="soul")
-             {
-                 atk_target=x;
-             }
-        }
-        if(atk_target!=nullptr)
-        {
-            int dmg = atk_target->TakeDamage(Power());
-            Attack(Id(), atk_target->Id(),dmg);            
-        
-            if(atk_target->Hp()==0)
-            {
-                Die(atk_target->Id());
-            }                    
-        }
-        else
-        {
             int dmg = target[0]->TakeDamage(Power());
             Attack(Id(), target[0]->Id(),dmg);            
         
             if(target[0]->Hp()==0)
             {
                 Die(target[0]->Id());
-            }            
-        }      
+            }       
             
     }    
 //奶妈

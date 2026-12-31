@@ -17,6 +17,10 @@ class Battle :public BattleContext {
   // 加入一个你已经构造好的敌方单位（用于需要特殊行为的召唤物）
   void SpawnEnemyUnit(std::shared_ptr<class Unit> unit) override
   {
+      if(unit->Id()=="soul")
+    {
+        army_.bless=true;
+    }
       army_.add(unit);
       unit->Announce();
   }
@@ -110,12 +114,23 @@ void RunAllStages()
             ++round;
             Heros=battle.AliveOf(true);
             Enemies=battle.AliveOf(false);
+            //我方
+            if(army.bless)
+            {
+                for(auto x:Heros)
+                {
+                    x->Heal(12);
+                }
+            }
             for(auto x:Heros)
             {
                 if (army.stone_unit[x->Id()] > 0)
                 {
                      army.stone_unit[x->Id()]--;
-                     continue;   
+                     if(army.stone_unit[x->Id()] > 0)
+                     {  
+                       continue;
+                     }   
                 }
                 if(x->Id()=="cleric")
                 {
@@ -148,6 +163,7 @@ void RunAllStages()
             if(Enemies.empty())
             {break;}
             Enemies = battle.AliveOf(false);
+            //敌方行动
             for(auto x:Enemies)
             {
                 x->OnTurn(battle);
@@ -157,8 +173,7 @@ void RunAllStages()
             {break;}           
         }        
     }
-    
-    
+std::cout << "WIN\n";
     
 }
 }  // namespace abyss

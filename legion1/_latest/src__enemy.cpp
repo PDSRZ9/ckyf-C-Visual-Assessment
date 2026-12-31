@@ -308,7 +308,29 @@ namespace abyss {
             return;
         }
         round++;
-
+        //切换形态
+        if(round%4==0)
+        {
+            int hp_max=0;
+             Unit* stone_target=nullptr;
+            for(auto x:target)
+            {
+                if(hp_max<x->Hp())
+                {
+                    hp_max=x->Hp();    
+                    stone_target=x;
+                }    
+            }
+            if(stone_target!=nullptr)
+            {
+                ctx.Petrify(stone_target->Id(),2);
+            }            
+            pattern++;
+            if(pattern==4)
+            {
+                pattern=1;
+            }    
+        }
         //攻击
         if(Hp()>90&&attk==1)
         {
@@ -350,29 +372,7 @@ namespace abyss {
         }
 
 
-        //切换形态
-        if(round%4==0)
-        {
-            int hp_max=0;
-             Unit* stone_target=nullptr;
-            for(auto x:target)
-            {
-                if(hp_max<x->Hp())
-                {
-                    hp_max=x->Hp();    
-                    stone_target=x;
-                }    
-            }
-            if(stone_target!=nullptr)
-            {
-                ctx.Petrify(stone_target->Id(),2);
-            }            
-            pattern++;
-            if(pattern==4)
-            {
-                pattern=1;
-            }    
-        }
+
     }
     
     int Dragon::Power() const 
@@ -405,15 +405,11 @@ namespace abyss {
         {
             return;
         }
-        //祝福
-        for(auto x:target)
-        {
-            x->Heal(20);
-        }        
+  
         //诅咒
         for(auto x:target)
         {
-            int dmg = x->TakeDamage(20);
+            int dmg = x->Unit::TakeDamage(20);
             Attack(Id(), x->Id(),dmg);
             if(x->Hp()==0)
             {
@@ -421,7 +417,7 @@ namespace abyss {
             }     
         }
         //攻击
-        Unit* Target=nullptr;
+/*        Unit* Target=nullptr;
         for(auto x:target)
         {
             if(x->Id()=="shield")
@@ -446,7 +442,7 @@ namespace abyss {
                 Die(Target->Id());
             }            
         }        
-
+*/
 
     }
     
